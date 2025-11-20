@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Age Calculator</title>
+</head>
+
+<body>
+    <main class="bg-[#1B1464] w-full h-[100vh] pt-30 ">
+       <section class="bg-white w-[60vw] h-[60vh] mx-auto flex flex-col justify-center items-center">
+    <h1 class="text-3xl font-bold text-center">Age Calculator</h1>
+    <div class="px-20 text-base/8 text-center">
+        <label for="dob" class="text-xl font-medium">Enter your Date of Birth:</label><br>
+        <input type="date" id="dob" class="w-[20vw] p-2 border border-solid outline-black rounded-lg mt-5"><br>
+        <button onclick="calAge()" class="border border-solid outline-black rounded-lg p-2 bg-blue-500 mt-5 transition-all duration-300 hover:bg-blue-700 hover:scale-105">Calculate Age</button>
+        <p id="ageres" class="text-lg font-medium  mt-10 p-3"></p>
+    </div>
+</section>
+    </main>
+    <script>
+        function calAge(){
+            const getinput = document.getElementById('dob').value;
+              if (!getinput) {
+            document.getElementById('ageres').textContent = "Please enter your date of birth.";
+            return;
+        }
+         const dob = new Date(getinput);
+          const currentDate = new Date();
+           let age = currentDate.getFullYear() - dob.getFullYear();
+             if (currentDate.getMonth() < dob.getMonth() ||
+            (currentDate.getMonth() === dob.getMonth() && currentDate.getDate() < dob.getDate())) {
+            age--;
+        }
+        document.getElementById('ageres').textContent = `Your age is: ${age} years`;
+        }
+    </script>
+</body>
+
+</html>
